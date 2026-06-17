@@ -1,0 +1,220 @@
+/* Mathspace Design System — component primitives.
+   Pure token-driven styles (no Tailwind required). Include tokens.css first. */
+
+/* ----------------------------------- Button ---------------------------------- */
+.ms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ms-space-2);
+  font-family: var(--ms-font-body);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: var(--ms-radius-full);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, transform 0.05s ease;
+  text-decoration: none;
+}
+.ms-btn:focus-visible {
+  outline: 2px solid var(--ms-color-brand);
+  outline-offset: 2px;
+}
+.ms-btn:active {
+  transform: translateY(1px);
+}
+.ms-btn:disabled,
+.ms-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.ms-btn--sm {
+  height: 32px;
+  padding: 0 var(--ms-space-3);
+  font-size: var(--ms-text-label-s-size);
+}
+.ms-btn--md {
+  height: 40px;
+  padding: 0 var(--ms-space-4);
+  font-size: var(--ms-text-body-s-size);
+}
+.ms-btn--lg {
+  height: 48px;
+  padding: 0 var(--ms-space-5);
+  font-size: var(--ms-text-body-m-size);
+}
+.ms-btn--primary {
+  background: var(--ms-color-brand);
+  color: var(--ms-color-brand-on);
+}
+.ms-btn--primary:hover:not(:disabled) {
+  background: var(--ms-purple-40);
+}
+.ms-btn--secondary {
+  background: var(--ms-color-brand-container);
+  color: var(--ms-color-brand-container-on);
+}
+.ms-btn--secondary:hover:not(:disabled) {
+  background: var(--ms-purple-80);
+}
+.ms-btn--ghost {
+  background: transparent;
+  color: var(--ms-color-text);
+  border-color: var(--ms-color-border);
+}
+.ms-btn--ghost:hover:not(:disabled) {
+  background: var(--ms-color-surface);
+}
+.ms-btn--danger {
+  background: var(--ms-color-danger);
+  color: var(--ms-color-danger-on);
+}
+.ms-btn--danger:hover:not(:disabled) {
+  background: var(--ms-red-30);
+}
+
+/* ------------------------------------ Chip ----------------------------------- */
+.ms-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ms-space-1);
+  height: 28px;
+  padding: 0 var(--ms-space-3);
+  font-family: var(--ms-font-body);
+  font-size: var(--ms-text-label-s-size);
+  font-weight: 600;
+  border-radius: var(--ms-radius-full);
+  border: 1px solid transparent;
+  background: var(--ms-color-surface-high);
+  color: var(--ms-color-text);
+  white-space: nowrap;
+}
+.ms-chip[data-clickable="true"] {
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+.ms-chip[data-clickable="true"]:hover {
+  filter: brightness(0.96);
+}
+.ms-chip--brand { background: var(--ms-color-brand-subtle); color: var(--ms-color-brand-container-on); }
+.ms-chip--success { background: var(--ms-color-success-subtle); color: var(--ms-color-success-container-on); }
+.ms-chip--warning { background: var(--ms-color-warning-subtle); color: var(--ms-color-warning-container-on); }
+.ms-chip--danger { background: var(--ms-color-danger-subtle); color: var(--ms-color-danger-container-on); }
+.ms-chip--info { background: var(--ms-color-info-subtle); color: var(--ms-color-info-container-on); }
+.ms-chip__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: calc(var(--ms-space-1) * -1);
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: currentColor;
+  opacity: 0.65;
+  cursor: pointer;
+  border-radius: var(--ms-radius-full);
+}
+.ms-chip__dismiss:hover { opacity: 1; }
+
+/* ----------------------------------- Badge ----------------------------------- */
+.ms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ms-space-1);
+  padding: 2px var(--ms-space-2);
+  font-family: var(--ms-font-body);
+  font-size: var(--ms-text-label-xs-size);
+  font-weight: 600;
+  line-height: var(--ms-text-label-xs-line);
+  border-radius: var(--ms-radius-sm);
+  background: var(--ms-color-surface-high);
+  color: var(--ms-color-text-muted);
+}
+.ms-badge--neutral { background: var(--ms-neutral-90); color: var(--ms-neutral-30); }
+.ms-badge--brand { background: var(--ms-color-brand-subtle); color: var(--ms-color-brand-container-on); }
+.ms-badge--success { background: var(--ms-color-success-subtle); color: var(--ms-color-success-container-on); }
+.ms-badge--warning { background: var(--ms-color-warning-subtle); color: var(--ms-color-warning-container-on); }
+.ms-badge--danger { background: var(--ms-color-danger-subtle); color: var(--ms-color-danger-container-on); }
+.ms-badge--info { background: var(--ms-color-info-subtle); color: var(--ms-color-info-container-on); }
+.ms-badge--solid.ms-badge--brand { background: var(--ms-color-brand); color: var(--ms-color-brand-on); }
+.ms-badge--solid.ms-badge--success { background: var(--ms-color-success); color: var(--ms-color-success-on); }
+.ms-badge--solid.ms-badge--warning { background: var(--ms-color-warning); color: var(--ms-color-warning-on); }
+.ms-badge--solid.ms-badge--danger { background: var(--ms-color-danger); color: var(--ms-color-danger-on); }
+.ms-badge--solid.ms-badge--info { background: var(--ms-color-info); color: var(--ms-color-info-on); }
+
+/* ------------------------------------ Card ----------------------------------- */
+.ms-card {
+  background: var(--ms-color-surface-lower);
+  border: 1px solid var(--ms-color-border);
+  border-radius: var(--ms-radius-xl);
+  overflow: hidden;
+}
+.ms-card--1 { box-shadow: var(--ms-shadow-1); border-color: transparent; }
+.ms-card--2 { box-shadow: var(--ms-shadow-2); border-color: transparent; }
+.ms-card--3 { box-shadow: var(--ms-shadow-3); border-color: transparent; }
+.ms-card--interactive { transition: box-shadow 0.15s ease, transform 0.15s ease; cursor: pointer; }
+.ms-card--interactive:hover { box-shadow: var(--ms-shadow-2); transform: translateY(-2px); }
+.ms-card__body { padding: var(--ms-space-5); }
+.ms-card__header {
+  padding: var(--ms-space-5) var(--ms-space-5) 0;
+  font-family: var(--ms-font-heading);
+  font-weight: var(--ms-text-heading-xs-weight);
+  font-size: var(--ms-text-heading-xs-size);
+  line-height: var(--ms-text-heading-xs-line);
+  color: var(--ms-color-text);
+}
+.ms-card__footer {
+  padding: 0 var(--ms-space-5) var(--ms-space-5);
+  display: flex;
+  gap: var(--ms-space-2);
+}
+
+/* ----------------------------------- Toast ----------------------------------- */
+.ms-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ms-space-3);
+  padding: var(--ms-space-3) var(--ms-space-4);
+  border-radius: var(--ms-radius-lg);
+  background: var(--ms-color-surface-lower);
+  box-shadow: var(--ms-shadow-2);
+  border-left: 4px solid var(--ms-color-text-muted);
+  max-width: 420px;
+  font-family: var(--ms-font-body);
+}
+.ms-toast--success { border-left-color: var(--ms-color-success); }
+.ms-toast--warning { border-left-color: var(--ms-color-warning); }
+.ms-toast--danger { border-left-color: var(--ms-color-danger); }
+.ms-toast--info { border-left-color: var(--ms-color-info); }
+.ms-toast__icon { flex-shrink: 0; display: inline-flex; margin-top: 1px; }
+.ms-toast--success .ms-toast__icon { color: var(--ms-color-success); }
+.ms-toast--warning .ms-toast__icon { color: var(--ms-color-warning); }
+.ms-toast--danger .ms-toast__icon { color: var(--ms-color-danger); }
+.ms-toast--info .ms-toast__icon { color: var(--ms-color-info); }
+.ms-toast__content { flex: 1; min-width: 0; }
+.ms-toast__title {
+  font-weight: 600;
+  font-size: var(--ms-text-body-s-size);
+  color: var(--ms-color-text);
+}
+.ms-toast__desc {
+  font-size: var(--ms-text-body-s-size);
+  line-height: var(--ms-text-body-s-line);
+  color: var(--ms-color-text-muted);
+  margin-top: 2px;
+}
+.ms-toast__close {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--ms-color-text-faint);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--ms-radius-sm);
+}
+.ms-toast__close:hover { color: var(--ms-color-text); }

@@ -5,14 +5,26 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
-import { Button } from "@/pages/Button";
+import Overview from "@/pages/docs/Overview";
+import Colors from "@/pages/docs/Colors";
+import Typography from "@/pages/docs/Typography";
+import Surfaces from "@/pages/docs/Surfaces";
+import SpacingRadius from "@/pages/docs/SpacingRadius";
+import Logos from "@/pages/docs/Logos";
+import Components from "@/pages/docs/Components";
+import Downloads from "@/pages/docs/Downloads";
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      <Route path="/" component={Button} />
-      {/* Fallback to 404 */}
+      <Route path="/" component={Overview} />
+      <Route path="/colors" component={Colors} />
+      <Route path="/typography" component={Typography} />
+      <Route path="/surfaces" component={Surfaces} />
+      <Route path="/spacing" component={SpacingRadius} />
+      <Route path="/logos" component={Logos} />
+      <Route path="/components" component={Components} />
+      <Route path="/downloads" component={Downloads} />
       <Route component={NotFound} />
     </Switch>
   );

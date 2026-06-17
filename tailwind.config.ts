@@ -7,6 +7,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        "ms-heading": "var(--ms-font-heading)",
+        "ms-body": "var(--ms-font-body)",
         "body-body": "var(--body-body-font-family)",
         "body-body-s": "var(--body-body-s-font-family)",
         "body-body-s-strong": "var(--body-body-s-strong-font-family)",
@@ -29,6 +31,34 @@ module.exports = {
         "level-03": "var(--level-03)",
       },
       colors: {
+        ms: {
+          bg: "var(--ms-color-bg)",
+          surface: {
+            lower: "var(--ms-color-surface-lower)",
+            low: "var(--ms-color-surface-low)",
+            DEFAULT: "var(--ms-color-surface)",
+            high: "var(--ms-color-surface-high)",
+            highest: "var(--ms-color-surface-highest)",
+          },
+          text: {
+            DEFAULT: "var(--ms-color-text)",
+            muted: "var(--ms-color-text-muted)",
+            faint: "var(--ms-color-text-faint)",
+          },
+          line: "var(--ms-color-border)",
+          "line-subtle": "var(--ms-color-border-subtle)",
+          brand: {
+            DEFAULT: "var(--ms-color-brand)",
+            on: "var(--ms-color-brand-on)",
+            container: "var(--ms-color-brand-container)",
+            "container-on": "var(--ms-color-brand-container-on)",
+            subtle: "var(--ms-color-brand-subtle)",
+          },
+          success: { DEFAULT: "var(--ms-color-success)", subtle: "var(--ms-color-success-subtle)" },
+          warning: { DEFAULT: "var(--ms-color-warning)", subtle: "var(--ms-color-warning-subtle)" },
+          danger: { DEFAULT: "var(--ms-color-danger)", subtle: "var(--ms-color-danger-subtle)" },
+          info: { DEFAULT: "var(--ms-color-info)", subtle: "var(--ms-color-info-subtle)" },
+        },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

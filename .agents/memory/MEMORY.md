@@ -1,0 +1,1 @@
+- [Figma SVG export artifacts](figma-svg-export-artifacts.md) — Figma MCP SVG exports include a full-canvas grey bg rect + dashed guide rect; strip both before use.
