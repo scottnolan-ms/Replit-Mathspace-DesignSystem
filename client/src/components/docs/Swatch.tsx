@@ -14,9 +14,10 @@ interface SwatchProps {
   name: string;
   value: string;
   varName?: string;
+  sub?: string;
 }
 
-export function Swatch({ name, value, varName }: SwatchProps) {
+export function Swatch({ name, value, varName, sub }: SwatchProps) {
   const [copied, setCopied] = useState(false);
   const copyText = varName ? `var(${varName})` : value;
   const copy = async () => {
@@ -48,6 +49,7 @@ export function Swatch({ name, value, varName }: SwatchProps) {
       </div>
       <div className="px-2.5 py-2">
         <div className="text-xs font-semibold text-ms-text">{name}</div>
+        {sub && <div className="mt-0.5 text-[11px] font-medium text-ms-text-muted">{sub}</div>}
         <div className="mt-0.5 font-mono text-[11px] uppercase text-ms-text-faint">{value}</div>
       </div>
     </button>

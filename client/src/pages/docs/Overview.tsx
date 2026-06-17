@@ -8,13 +8,14 @@ import logoMark from "@/assets/logos/mark-colourful.svg";
 
 const familyCount = Object.keys(tokens.color.primitive).length;
 const swatchCount = Object.values(tokens.color.primitive).reduce((n, s) => n + Object.keys(s).length, 0);
-const semanticCount = Object.keys(tokens.color.semantic).length;
+const typeStyleCount = Object.keys(tokens.typography.scale).length;
+const dsComponentCount = Object.keys(tokens.components).filter((k) => k !== "shared-typography").length;
 
 const stats = [
   { label: "Colour families", value: String(familyCount) },
   { label: "Primitive swatches", value: String(swatchCount) },
-  { label: "Semantic tokens", value: String(semanticCount) },
-  { label: "Primitives", value: "5" },
+  { label: "Type styles", value: String(typeStyleCount) },
+  { label: "DS components", value: String(dsComponentCount) },
 ];
 
 const quickLinks = [

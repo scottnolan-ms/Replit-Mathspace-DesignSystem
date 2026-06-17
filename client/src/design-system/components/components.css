@@ -1,13 +1,18 @@
 /* Mathspace Design System — component primitives.
-   Pure token-driven styles (no Tailwind required). Include tokens.css first. */
+   Pure token-driven styles (no Tailwind required). Include tokens.css first.
 
-/* ----------------------------------- Button ---------------------------------- */
+   Components marked DS are built from the Figma "Component shape" spec tokens
+   (--ms-comp-*). Components marked EXTRA (Badge, Card, Toast) are convenience
+   primitives that are NOT part of the Mathspace DS — they follow DS tokens so
+   they sit well alongside, but they have no Figma source of truth. */
+
+/* ============================ DS · Button =================================== */
 .ms-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ms-space-2);
-  font-family: var(--ms-font-body);
+  gap: var(--ms-comp-button-gap, 6px);
+  font-family: var(--ms-font-plain);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -18,87 +23,69 @@
     box-shadow 0.15s ease, transform 0.05s ease;
   text-decoration: none;
 }
-.ms-btn:focus-visible {
-  outline: 2px solid var(--ms-color-brand);
-  outline-offset: 2px;
-}
-.ms-btn:active {
-  transform: translateY(1px);
-}
+.ms-btn :where(svg) { width: var(--ms-comp-button-icon-size, 24px); height: var(--ms-comp-button-icon-size, 24px); }
+.ms-btn--sm :where(svg) { width: 18px; height: 18px; }
+.ms-btn:focus-visible { outline: 2px solid var(--ms-color-brand); outline-offset: 2px; }
+.ms-btn:active { transform: translateY(1px); }
 .ms-btn:disabled,
-.ms-btn[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-}
-.ms-btn--sm {
-  height: 32px;
-  padding: 0 var(--ms-space-3);
-  font-size: var(--ms-text-label-s-size);
-}
-.ms-btn--md {
-  height: 40px;
-  padding: 0 var(--ms-space-4);
-  font-size: var(--ms-text-body-s-size);
-}
-.ms-btn--lg {
-  height: 48px;
-  padding: 0 var(--ms-space-5);
-  font-size: var(--ms-text-body-m-size);
-}
-.ms-btn--primary {
-  background: var(--ms-color-brand);
-  color: var(--ms-color-brand-on);
-}
-.ms-btn--primary:hover:not(:disabled) {
-  background: var(--ms-purple-40);
-}
-.ms-btn--secondary {
-  background: var(--ms-color-brand-container);
-  color: var(--ms-color-brand-container-on);
-}
-.ms-btn--secondary:hover:not(:disabled) {
-  background: var(--ms-purple-80);
-}
-.ms-btn--ghost {
+.ms-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; transform: none; }
+.ms-btn--sm { height: 32px; padding: 0 12px; font-size: 14px; }
+.ms-btn--md { height: 40px; padding: 0 16px; font-size: 16px; }
+.ms-btn--lg { height: 48px; padding: 0 20px; font-size: 18px; }
+.ms-btn--primary { background: var(--ms-color-brand); color: var(--ms-color-brand-on); }
+.ms-btn--primary:hover:not(:disabled) { background: var(--ms-purple-40); }
+.ms-btn--secondary { background: var(--ms-color-brand-container); color: var(--ms-color-brand-container-on); }
+.ms-btn--secondary:hover:not(:disabled) { background: var(--ms-purple-80); }
+.ms-btn--ghost { background: transparent; color: var(--ms-color-text); border-color: var(--ms-color-border); }
+.ms-btn--ghost:hover:not(:disabled) { background: var(--ms-color-surface); }
+.ms-btn--danger { background: var(--ms-color-danger); color: var(--ms-color-danger-on); }
+.ms-btn--danger:hover:not(:disabled) { background: var(--ms-red-30); }
+
+/* ========================== DS · Button Icon =============================== */
+.ms-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ms-comp-button-icon-icon-btn-size, 40px);
+  height: var(--ms-comp-button-icon-icon-btn-size, 40px);
+  border: 1px solid transparent;
+  border-radius: var(--ms-radius-full);
   background: transparent;
   color: var(--ms-color-text);
-  border-color: var(--ms-color-border);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-.ms-btn--ghost:hover:not(:disabled) {
-  background: var(--ms-color-surface);
-}
-.ms-btn--danger {
-  background: var(--ms-color-danger);
-  color: var(--ms-color-danger-on);
-}
-.ms-btn--danger:hover:not(:disabled) {
-  background: var(--ms-red-30);
-}
+.ms-icon-btn :where(svg) { width: 24px; height: 24px; }
+.ms-icon-btn:focus-visible { outline: 2px solid var(--ms-color-brand); outline-offset: 2px; }
+.ms-icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ms-icon-btn--primary { background: var(--ms-color-brand); color: var(--ms-color-brand-on); }
+.ms-icon-btn--primary:hover:not(:disabled) { background: var(--ms-purple-40); }
+.ms-icon-btn--ghost { color: var(--ms-color-text); }
+.ms-icon-btn--ghost:hover:not(:disabled) { background: var(--ms-color-surface-high); }
+.ms-icon-btn--outline { border-color: var(--ms-color-border); }
+.ms-icon-btn--outline:hover:not(:disabled) { background: var(--ms-color-surface); }
 
-/* ------------------------------------ Chip ----------------------------------- */
+/* ============================== DS · Chip ================================== */
+/* Real DS chip: 32px tall, 14/18 label, 4px corner (NOT a pill). */
 .ms-chip {
   display: inline-flex;
   align-items: center;
-  gap: var(--ms-space-1);
-  height: 28px;
-  padding: 0 var(--ms-space-3);
-  font-family: var(--ms-font-body);
-  font-size: var(--ms-text-label-s-size);
+  gap: 4px;
+  height: var(--ms-comp-chips-icon-chip-height, 32px);
+  padding: 0 var(--ms-comp-chips-label-pad-vert, 7px);
+  font-family: var(--ms-font-plain);
+  font-size: var(--ms-comp-chips-label-size, 14px);
+  line-height: var(--ms-comp-chips-label-line, 18px);
   font-weight: 600;
-  border-radius: var(--ms-radius-full);
+  border-radius: var(--ms-comp-chips-corner-radius, 4px);
   border: 1px solid transparent;
   background: var(--ms-color-surface-high);
   color: var(--ms-color-text);
   white-space: nowrap;
 }
-.ms-chip[data-clickable="true"] {
-  cursor: pointer;
-  transition: filter 0.15s ease;
-}
-.ms-chip[data-clickable="true"]:hover {
-  filter: brightness(0.96);
-}
+.ms-chip :where(svg) { width: var(--ms-comp-chips-icon-size, 20px); height: var(--ms-comp-chips-icon-size, 20px); }
+.ms-chip[data-clickable="true"] { cursor: pointer; transition: filter 0.15s ease; }
+.ms-chip[data-clickable="true"]:hover { filter: brightness(0.96); }
 .ms-chip--brand { background: var(--ms-color-brand-subtle); color: var(--ms-color-brand-container-on); }
 .ms-chip--success { background: var(--ms-color-success-subtle); color: var(--ms-color-success-container-on); }
 .ms-chip--warning { background: var(--ms-color-warning-subtle); color: var(--ms-color-warning-container-on); }
@@ -108,29 +95,112 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-right: calc(var(--ms-space-1) * -1);
-  width: 16px;
-  height: 16px;
+  margin-right: -2px;
+  width: 18px;
+  height: 18px;
   border: none;
   background: transparent;
   color: currentColor;
   opacity: 0.65;
   cursor: pointer;
-  border-radius: var(--ms-radius-full);
+  border-radius: var(--ms-radius-xs);
+  font-size: 16px;
+  line-height: 1;
 }
 .ms-chip__dismiss:hover { opacity: 1; }
 
-/* ----------------------------------- Badge ----------------------------------- */
+/* ============================ DS · Input field ============================= */
+.ms-field { display: inline-flex; flex-direction: column; gap: 4px; }
+.ms-field__label { font-family: var(--ms-font-plain); font-size: 14px; font-weight: 600; color: var(--ms-color-text); }
+.ms-input {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ms-comp-input-field-gap, 8px);
+  padding: var(--ms-comp-input-field-pad-vert, 8px) var(--ms-comp-input-field-pad-horiz, 10px);
+  font-family: var(--ms-font-plain);
+  font-size: 16px;
+  background: var(--ms-color-surface-lower);
+  color: var(--ms-color-text);
+  border: 1px solid var(--ms-color-border);
+  border-radius: var(--ms-radius-s);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ms-input :where(svg) { width: 24px; height: 24px; color: var(--ms-color-text-muted); flex-shrink: 0; }
+.ms-input > input {
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  font: inherit; color: inherit;
+}
+.ms-input > input::placeholder { color: var(--ms-color-text-faint); }
+.ms-input:focus-within { border-color: var(--ms-color-brand); box-shadow: 0 0 0 3px var(--ms-color-brand-subtle); }
+.ms-input[data-invalid="true"] { border-color: var(--ms-color-danger); }
+
+/* ========================== DS · Dropdown item ============================= */
+.ms-menu {
+  display: inline-flex;
+  flex-direction: column;
+  padding: var(--ms-comp-drop-down-item-drpdwn-container-padding, 12px);
+  gap: 2px;
+  background: var(--ms-color-surface-lower);
+  border: 1px solid var(--ms-color-border);
+  border-radius: var(--ms-radius-m);
+  box-shadow: var(--ms-shadow-2);
+  min-width: 220px;
+}
+.ms-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ms-comp-drop-down-item-drpdwn-gap, 4px);
+  padding: var(--ms-comp-drop-down-item-drpdwn-pad-vert, 6px) var(--ms-comp-drop-down-item-drpdwn-pad-horiz, 8px);
+  font-family: var(--ms-font-plain);
+  font-size: 16px;
+  color: var(--ms-color-text);
+  border-radius: var(--ms-radius-xs);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+}
+.ms-menu-item :where(svg) { width: 24px; height: 24px; color: var(--ms-color-text-muted); }
+.ms-menu-item:hover { background: var(--ms-color-surface-high); }
+.ms-menu-item[data-active="true"] { background: var(--ms-color-brand-subtle); color: var(--ms-color-brand-container-on); }
+.ms-menu-item[data-active="true"] :where(svg) { color: currentColor; }
+
+/* ======================= DS · Question Number Pill ========================= */
+.ms-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: var(--ms-comp-question-number-pill-min-width, 24px);
+  height: 24px;
+  padding: var(--ms-comp-question-number-pill-pad-vert, 4px) var(--ms-comp-question-number-pill-pad-horiz, 4px);
+  font-family: var(--ms-font-display);
+  font-weight: 800;
+  font-size: var(--ms-comp-question-number-pill-label-font-size, 14px);
+  line-height: 1;
+  border-radius: var(--ms-radius-full);
+  background: var(--ms-color-brand);
+  color: var(--ms-color-brand-on);
+}
+.ms-pill :where(svg) { width: 20px; height: 20px; }
+.ms-pill--muted { background: var(--ms-color-surface-highest); color: var(--ms-color-text-muted); }
+.ms-pill--success { background: var(--ms-color-success); color: var(--ms-color-success-on); }
+.ms-pill--danger { background: var(--ms-color-danger); color: var(--ms-color-danger-on); }
+.ms-pill--outline { background: transparent; color: var(--ms-color-text); box-shadow: inset 0 0 0 1px var(--ms-color-border); }
+
+/* =========================== EXTRA · Badge ================================= */
+/* Convenience primitive — passive status / count indicator. Not in the DS. */
 .ms-badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--ms-space-1);
-  padding: 2px var(--ms-space-2);
-  font-family: var(--ms-font-body);
-  font-size: var(--ms-text-label-xs-size);
+  gap: 4px;
+  padding: 2px 8px;
+  font-family: var(--ms-font-plain);
+  font-size: 12px;
   font-weight: 600;
-  line-height: var(--ms-text-label-xs-line);
-  border-radius: var(--ms-radius-sm);
+  line-height: 16px;
+  border-radius: var(--ms-radius-xs);
   background: var(--ms-color-surface-high);
   color: var(--ms-color-text-muted);
 }
@@ -145,12 +215,13 @@
 .ms-badge--solid.ms-badge--warning { background: var(--ms-color-warning); color: var(--ms-color-warning-on); }
 .ms-badge--solid.ms-badge--danger { background: var(--ms-color-danger); color: var(--ms-color-danger-on); }
 .ms-badge--solid.ms-badge--info { background: var(--ms-color-info); color: var(--ms-color-info-on); }
+.ms-badge--dot { padding: 0; width: 8px; height: 8px; border-radius: var(--ms-radius-full); }
 
-/* ------------------------------------ Card ----------------------------------- */
+/* ============================ EXTRA · Card ================================= */
 .ms-card {
   background: var(--ms-color-surface-lower);
   border: 1px solid var(--ms-color-border);
-  border-radius: var(--ms-radius-xl);
+  border-radius: var(--ms-radius-l);
   overflow: hidden;
 }
 .ms-card--1 { box-shadow: var(--ms-shadow-1); border-color: transparent; }
@@ -158,33 +229,29 @@
 .ms-card--3 { box-shadow: var(--ms-shadow-3); border-color: transparent; }
 .ms-card--interactive { transition: box-shadow 0.15s ease, transform 0.15s ease; cursor: pointer; }
 .ms-card--interactive:hover { box-shadow: var(--ms-shadow-2); transform: translateY(-2px); }
-.ms-card__body { padding: var(--ms-space-5); }
+.ms-card__body { padding: 20px; }
 .ms-card__header {
-  padding: var(--ms-space-5) var(--ms-space-5) 0;
-  font-family: var(--ms-font-heading);
-  font-weight: var(--ms-text-heading-xs-weight);
+  padding: 20px 20px 0;
+  font-family: var(--ms-font-display);
+  font-weight: 800;
   font-size: var(--ms-text-heading-xs-size);
   line-height: var(--ms-text-heading-xs-line);
   color: var(--ms-color-text);
 }
-.ms-card__footer {
-  padding: 0 var(--ms-space-5) var(--ms-space-5);
-  display: flex;
-  gap: var(--ms-space-2);
-}
+.ms-card__footer { padding: 0 20px 20px; display: flex; gap: 8px; }
 
-/* ----------------------------------- Toast ----------------------------------- */
+/* ============================ EXTRA · Toast =============================== */
 .ms-toast {
   display: flex;
   align-items: flex-start;
-  gap: var(--ms-space-3);
-  padding: var(--ms-space-3) var(--ms-space-4);
-  border-radius: var(--ms-radius-lg);
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--ms-radius-m);
   background: var(--ms-color-surface-lower);
   box-shadow: var(--ms-shadow-2);
   border-left: 4px solid var(--ms-color-text-muted);
   max-width: 420px;
-  font-family: var(--ms-font-body);
+  font-family: var(--ms-font-plain);
 }
 .ms-toast--success { border-left-color: var(--ms-color-success); }
 .ms-toast--warning { border-left-color: var(--ms-color-warning); }
@@ -196,25 +263,10 @@
 .ms-toast--danger .ms-toast__icon { color: var(--ms-color-danger); }
 .ms-toast--info .ms-toast__icon { color: var(--ms-color-info); }
 .ms-toast__content { flex: 1; min-width: 0; }
-.ms-toast__title {
-  font-weight: 600;
-  font-size: var(--ms-text-body-s-size);
-  color: var(--ms-color-text);
-}
-.ms-toast__desc {
-  font-size: var(--ms-text-body-s-size);
-  line-height: var(--ms-text-body-s-line);
-  color: var(--ms-color-text-muted);
-  margin-top: 2px;
-}
+.ms-toast__title { font-weight: 600; font-size: 14px; color: var(--ms-color-text); }
+.ms-toast__desc { font-size: 14px; line-height: 18px; color: var(--ms-color-text-muted); margin-top: 2px; }
 .ms-toast__close {
-  flex-shrink: 0;
-  border: none;
-  background: transparent;
-  color: var(--ms-color-text-faint);
-  cursor: pointer;
-  display: inline-flex;
-  padding: 2px;
-  border-radius: var(--ms-radius-sm);
+  flex-shrink: 0; border: none; background: transparent; color: var(--ms-color-text-faint);
+  cursor: pointer; display: inline-flex; padding: 2px; border-radius: var(--ms-radius-xs);
 }
 .ms-toast__close:hover { color: var(--ms-color-text); }

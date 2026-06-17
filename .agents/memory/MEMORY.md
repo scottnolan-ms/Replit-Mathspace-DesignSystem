@@ -1,1 +1,2 @@
-- [Figma SVG export artifacts](figma-svg-export-artifacts.md) — Figma MCP SVG exports include a full-canvas grey bg rect + dashed guide rect; strip both before use.
+- [Component token naming contract](comp-token-naming-contract.md) — `--ms-comp-*` CSS var names must match generator output exactly; mismatches fail silently via the var() fallback.
+- [Figma SVG export artifacts](figma-svg-export-artifacts.md) — quirks when exporting logo SVGs from the Figma MCP.
