@@ -1,6 +1,8 @@
 import "./components.css";
 
 /* ---- DS components (Figma source of truth) ---- */
+export { Icon } from "./icon";
+export type { IconProps } from "./icon";
 export { Button } from "./button";
 export type { ButtonProps, ButtonVariant, ButtonSize } from "./button";
 export { IconButton } from "./icon-button";

@@ -1,2 +1,3 @@
 - [Component token naming contract](comp-token-naming-contract.md) — `--ms-comp-*` CSS var names must match generator output exactly; mismatches fail silently via the var() fallback.
 - [Figma SVG export artifacts](figma-svg-export-artifacts.md) — quirks when exporting logo SVGs from the Figma MCP.
+- [Icon system (Material Symbols)](icon-system.md) — icons are font glyphs (span.ms-icon), sized by font-size; component CSS must match `:where(svg, .ms-icon)` or sizing silently fails.

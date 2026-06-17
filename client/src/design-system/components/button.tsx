@@ -19,7 +19,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       {...props}
     >
       {leadingIcon}
-      {children}
+      {children != null && children !== false && <span className="ms-btn__label">{children}</span>}
       {trailingIcon}
     </button>
   ),

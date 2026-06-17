@@ -26,7 +26,7 @@ export function Chip({
       {...props}
     >
       {leadingIcon}
-      {children}
+      {children != null && children !== false && <span className="ms-chip__label">{children}</span>}
       {onDismiss && (
         <button
           type="button"
