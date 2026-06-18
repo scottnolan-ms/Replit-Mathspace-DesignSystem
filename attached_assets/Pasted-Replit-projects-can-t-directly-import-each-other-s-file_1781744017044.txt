@@ -1,0 +1,25 @@
+Replit projects can't directly import each other's files. The design-system project has to publish its output somehow, and the consumer project pulls it in. There are three practical ways, easiest to most robust:
+
+Option 1 — GitHub + install from Git (recommended for you)
+Connect the design-system Replit project to a GitHub repo, then in the Teacher Agent project install it straight from that repo:
+
+pnpm add github:your-org/mathspace-design-system
+
+Update flow: push changes in the DS project → in the consumer run pnpm update (or pin a version/commit).
+Why it fits: no package-registry setup, works for both tokens and components, and you get version history for free. Best balance of simple + maintainable.
+Option 2 — Publish as an npm package
+The DS project publishes a versioned package (@mathspace/design-system) to npm (public or private). Consumers pnpm add @mathspace/design-system@^1.
+
+Pro: cleanest versioning — consumers opt into upgrades explicitly.
+Con: more ceremony (npm account, publish step on every change). Worth it once the DS is stable, overkill while it's WIP.
+Option 3 — Tokens-only over HTTP (lightest)
+If you only need tokens (colours/type), not components: deploy the DS project and have it serve a tokens.json / tokens.css. The consumer fetches that URL at build time or links the CSS directly.
+
+Pro: dead simple, always live.
+Con: tokens only, no shared components; needs the DS project deployed.
+One more: same-monorepo (if you'd merge them)
+If the DS and Teacher Agent lived in the same Replit project (a monorepo, like this one already is), the consumer just imports @workspace/design-system directly — no publishing at all. Cleanest of all, but only works if you keep them together rather than as separate Replits.
+
+My recommendation: go with Option 1 (GitHub + Git install) while the DS is WIP — lowest overhead, covers tokens and components, easy to update. Graduate to Option 2 (npm) once it stabilises.
+
+Want me to wire up the consumer side here? If you tell me the GitHub repo URL for the design-system project (once it's pushed), I can add it as a dependency in the Teacher Agent and swap the mockups over to its tokens. Or if you'd rather keep everything in one place, I can set up the design system as a package inside this project instead.
